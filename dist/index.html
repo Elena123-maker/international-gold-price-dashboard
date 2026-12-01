@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国际金价 · 每日仪表盘</title>
+  <meta name="description" content="国际金价盎司与克价格、短周期和长期趋势可视化仪表盘" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="overrides.css" />
+  <link rel="stylesheet" href="unit-override.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">Au</div><div><div class="eyebrow">MARKET DASHBOARD</div><h1>国际金价</h1></div></div>
+      <div class="updated"><span class="live-dot"></span><span>每日更新 · 北京时间 08:00</span><span class="sep">·</span><span>2026.12.01 20:16</span></div>
+      <div class="unit-switch" role="group" aria-label="价格单位"><button data-unit="gram" class="active">克</button><button data-unit="ounce">盎司</button></div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="price-panel card">
+        <div class="panel-label">SPOT GOLD · XAU/USD</div>
+        <div class="price-line"><span class="price" data-gram="779.70" data-ounce="3,616.22">779.70</span><span class="unit" data-gram="CNY / g" data-ounce="USD / oz t">CNY / g</span></div>
+        <div class="sub-price">约 <strong data-gram="116.27" data-ounce="24,248">116.27</strong> <span data-gram="USD / g" data-ounce="CNY / oz t">USD / g</span> <span class="muted" data-gram="· 国际报价折合" data-ounce="· 人民币换算">· 国际报价折合</span></div>
+        <div class="change negative"><span>↓</span> 11.65 <span class="muted">(-0.32%)</span><span class="change-label">较前收盘</span></div>
+        <div class="price-meta"><span>数据来源：SilverTrade / XAUUSD</span><span>1 oz t = 31.1035 g</span></div>
+      </div>
+      <div class="insight card">
+        <div class="panel-label">MARKET PULSE</div>
+        <div class="pulse-row"><span>今日</span><b class="down">-0.32%</b><span class="bar down-bar"><i style="width:31%"></i></span></div>
+        <div class="pulse-row"><span>近一月</span><b class="down">-6.38%</b><span class="bar down-bar"><i style="width:58%"></i></span></div>
+        <div class="pulse-row"><span>同比</span><b class="down">-14.04%</b><span class="bar down-bar"><i style="width:76%"></i></span></div>
+        <div class="pulse-row"><span>年初至今</span><b class="down">-15.99%</b><span class="bar down-bar"><i style="width:82%"></i></span></div>
+        <div class="insight-note">短线回调，长期仍处于高位区间</div>
+      </div>
+    </section>
+
+    <section class="section-head"><div><div class="eyebrow">SHORT TERM</div><h2>日 / 周 / 月 / 年趋势</h2></div><div class="legend"><span><i class="legend-line gold"></i>金价</span><span><i class="legend-line average"></i>均线</span></div></section>
+    <nav class="period-tabs" aria-label="短周期图表切换"><button data-period="day">日</button><button data-period="week">周</button><button class="active" data-period="month">月</button><button data-period="year">年</button></nav>
+    <section class="trend-grid">
+      <article class="chart-card card wide"><div class="chart-title"><b>日内走势</b><span>-0.32%</span></div><div class="chart-wrap"><svg viewBox="0 0 760 180" preserveAspectRatio="none" aria-label="日内金价趋势"><path class="gridline" d="M0 36H760M0 90H760M0 144H760"/><path class="area" d="M0 80 C55 68 70 95 120 73 S190 55 235 85 S300 117 350 88 S410 70 455 96 S515 115 555 82 S620 75 660 92 S710 112 760 106 V180 H0Z"/><path class="line" d="M0 80 C55 68 70 95 120 73 S190 55 235 85 S300 117 350 88 S410 70 455 96 S515 115 555 82 S620 75 660 92 S710 112 760 106"/></svg></div><div class="axis"><span>18:00</span><span>20:00</span><span>22:00</span><span>现在</span></div></article>
+      <article class="chart-card card"><div class="chart-title"><b>周走势</b><span>-0.20%</span></div><div class="chart-wrap"><svg viewBox="0 0 360 180" preserveAspectRatio="none"><path class="gridline" d="M0 36H360M0 90H360M0 144H360"/><path class="area" d="M0 120 C28 112 40 135 65 104 S92 73 118 100 S150 130 178 88 S205 62 232 90 S260 104 285 75 S320 82 360 94 V180 H0Z"/><path class="line" d="M0 120 C28 112 40 135 65 104 S92 73 118 100 S150 130 178 88 S205 62 232 90 S260 104 285 75 S320 82 360 94"/></svg></div><div class="axis"><span>11/25</span><span>11/28</span><span>12/01</span></div></article>
+      <article class="chart-card card"><div class="chart-title"><b>月走势</b><span>-6.38%</span></div><div class="chart-wrap"><svg viewBox="0 0 360 180" preserveAspectRatio="none"><path class="gridline" d="M0 36H360M0 90H360M0 144H360"/><path class="area" d="M0 55 C45 60 65 73 90 70 S128 45 155 62 S195 105 220 92 S250 114 280 128 S315 130 360 140 V180 H0Z"/><path class="line" d="M0 55 C45 60 65 73 90 70 S128 45 155 62 S195 105 220 92 S250 114 280 128 S315 130 360 140"/></svg></div><div class="axis"><span>11/01</span><span>11/15</span><span>12/01</span></div></article>
+      <article class="chart-card card"><div class="chart-title"><b>年走势</b><span>-15.99%</span></div><div class="chart-wrap"><svg viewBox="0 0 360 180" preserveAspectRatio="none"><path class="gridline" d="M0 36H360M0 90H360M0 144H360"/><path class="area" d="M0 120 C35 108 58 50 90 62 S125 86 150 58 S180 42 210 64 S235 70 260 102 S300 95 330 116 S347 128 360 134 V180 H0Z"/><path class="line" d="M0 120 C35 108 58 50 90 62 S125 86 150 58 S180 42 210 64 S235 70 260 102 S300 95 330 116 S347 128 360 134"/></svg></div><div class="axis"><span>01/01</span><span>06/01</span><span>12/01</span></div></article>
+    </section>
+
+    <section class="section-head long-head"><div><div class="eyebrow">LONG TERM</div><h2>长期增长趋势</h2></div><div class="source-note" data-gram="滚动区间回报 · CNY / g" data-ounce="滚动区间回报 · USD / oz t">滚动区间回报 · CNY / g</div></section>
+    <section class="long-grid">
+      <article class="long-card card"><div><b>近 3 年</b><span class="up">+约 75%</span></div><div class="spark"><svg viewBox="0 0 320 82" preserveAspectRatio="none"><path class="long-area" d="M0 66 C40 58 55 64 85 52 S130 45 160 50 S195 38 225 30 S260 34 290 17 S308 19 320 7 V82 H0Z"/><path class="long-line" d="M0 66 C40 58 55 64 85 52 S130 45 160 50 S195 38 225 30 S260 34 290 17 S308 19 320 7"/></svg></div><small>2023.12 — 2026.12</small></article>
+      <article class="long-card card"><div><b>近 5 年</b><span class="up">+105.00%</span></div><div class="spark"><svg viewBox="0 0 320 82" preserveAspectRatio="none"><path class="long-area" d="M0 72 C40 70 55 60 85 63 S120 55 150 59 S180 41 210 46 S240 28 270 34 S300 16 320 8 V82 H0Z"/><path class="long-line" d="M0 72 C40 70 55 60 85 63 S120 55 150 59 S180 41 210 46 S240 28 270 34 S300 16 320 8"/></svg></div><small>2021.12 — 2026.12</small></article>
+      <article class="long-card card"><div><b>近 10 年</b><span class="up">+211.30%</span></div><div class="spark"><svg viewBox="0 0 320 82" preserveAspectRatio="none"><path class="long-area" d="M0 74 C35 78 55 66 82 70 S120 58 150 64 S180 50 210 53 S240 38 266 42 S290 18 320 6 V82 H0Z"/><path class="long-line" d="M0 74 C35 78 55 66 82 70 S120 58 150 64 S180 50 210 53 S240 38 266 42 S290 18 320 6"/></svg></div><small>2016.12 — 2026.12</small></article>
+    </section>
+    <footer><span>数据口径：国际现货金价 XAU/USD · 1 金衡盎司 = 31.1035 克</span><span data-gram="当前单位：克" data-ounce="当前单位：金衡盎司">当前单位：克</span><span>下次更新：明日 08:00（Asia/Shanghai）</span></footer>
+  </main>
+<script>
+  const tabs = document.querySelectorAll('.period-tabs button');
+  const charts = document.querySelectorAll('.trend-grid .chart-card');
+  charts.forEach((chart, index) => chart.classList.toggle('active', index === 2));
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    charts.forEach((chart, chartIndex) => chart.classList.toggle('active', chartIndex === index));
+  }));
+  const unitButtons = document.querySelectorAll('.unit-switch button');
+  const unitNodes = document.querySelectorAll('[data-gram][data-ounce]');
+  const medianLabels = [
+    '年度参考中位线：2024  ¥2,064/g  ·  2025  ¥4,323/g  ·  2026  ¥3,654/g',
+    '年度参考中位线：2022  ¥1,824/g  ·  2023  ¥2,063/g  ·  2024  ¥2,624/g  ·  2025  ¥4,323/g  ·  2026  ¥3,654/g',
+    '年度参考中位线：2017  ¥1,303/g  ·  2018  ¥1,282/g  ·  2019  ¥1,517/g  ·  2020  ¥1,898/g  ·  2021  ¥1,829/g  ·  2022  ¥1,824/g  ·  2023  ¥2,063/g  ·  2024  ¥2,624/g  ·  2025  ¥4,323/g  ·  2026  ¥3,654/g'
+  ];
+  const medianLabelsOunce = [
+    '年度参考中位线：2024  $2,064/oz t  ·  2025  $4,323/oz t  ·  2026  $3,654/oz t',
+    '年度参考中位线：2022  $1,824/oz t  ·  2023  $2,063/oz t  ·  2024  $2,624/oz t  ·  2025  $4,323/oz t  ·  2026  $3,654/oz t',
+    '年度参考中位线：2017  $1,303/oz t  ·  2018  $1,282/oz t  ·  2019  $1,517/oz t  ·  2020  $1,898/oz t  ·  2021  $1,829/oz t  ·  2022  $1,824/oz t  ·  2023  $2,063/oz t  ·  2024  $2,624/oz t  ·  2025  $4,323/oz t  ·  2026  $3,654/oz t'
+  ];
+  function setUnit(unit) {
+    unitButtons.forEach(button => button.classList.toggle('active', button.dataset.unit === unit));
+    unitNodes.forEach(node => node.textContent = node.dataset[unit]);
+    document.querySelectorAll('.long-card').forEach((card, index) => card.style.setProperty('--median-label', unit === 'gram' ? medianLabels[index] : medianLabelsOunce[index]));
+  }
+  unitButtons.forEach(button => button.addEventListener('click', () => setUnit(button.dataset.unit)));
+  setUnit('gram');
+</script>
+</body>
+</html>
