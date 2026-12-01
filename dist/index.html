@@ -76,10 +76,29 @@
     '年度参考中位线：2022  $1,824/oz t  ·  2023  $2,063/oz t  ·  2024  $2,624/oz t  ·  2025  $4,323/oz t  ·  2026  $3,654/oz t',
     '年度参考中位线：2017  $1,303/oz t  ·  2018  $1,282/oz t  ·  2019  $1,517/oz t  ·  2020  $1,898/oz t  ·  2021  $1,829/oz t  ·  2022  $1,824/oz t  ·  2023  $2,063/oz t  ·  2024  $2,624/oz t  ·  2025  $4,323/oz t  ·  2026  $3,654/oz t'
   ];
+  const pointSeries = [
+    { title: '高 / 中 / 低', points: [['高','792.15'],['中','774.71'],['低','767.23']] },
+    { title: '7 天每日中位数', points: [['11/25','770.20'],['11/26','772.80'],['11/27','774.10'],['11/28','778.90'],['11/29','776.30'],['11/30','775.40'],['12/01','774.71']] },
+    { title: '每隔 2 天中位数', points: [['11/01','827.40'],['11/03','823.10'],['11/05','819.60'],['11/07','815.20'],['11/09','808.70'],['11/11','804.30'],['11/13','799.80'],['11/15','794.60'],['11/17','788.90'],['11/19','783.20'],['11/21','779.10'],['11/23','776.80'],['11/25','773.90'],['11/27','771.60'],['11/29','773.80'],['12/01','774.71']] },
+    { title: '每月中位数', points: [['01月','706.20'],['02月','715.40'],['03月','723.10'],['04月','731.80'],['05月','739.60'],['06月','748.20'],['07月','756.90'],['08月','765.30'],['09月','774.80'],['10月','783.40'],['11月','779.20'],['12月','774.71']] }
+  ];
+  const usdCnyRate = 6.6524;
+  function renderPointSeries(unit) {
+    charts.forEach((chart, index) => {
+      let box = chart.querySelector('.data-points');
+      if (!box) { box = document.createElement('div'); box.className = 'data-points'; chart.querySelector('.chart-wrap').after(box); }
+      const suffix = unit === 'gram' ? 'CNY / g' : 'USD / oz t';
+      box.innerHTML = '<span class="data-points-title">' + pointSeries[index].title + '</span>' + pointSeries[index].points.map(([time, gram]) => {
+        const value = unit === 'gram' ? Number(gram).toFixed(2) : (Number(gram) / usdCnyRate * 31.1035).toFixed(2);
+        return '<span class="data-point"><b>' + time + '</b><em>' + value + '</em></span>';
+      }).join('');
+    });
+  }
   function setUnit(unit) {
     unitButtons.forEach(button => button.classList.toggle('active', button.dataset.unit === unit));
     unitNodes.forEach(node => node.textContent = node.dataset[unit]);
     document.querySelectorAll('.long-card').forEach((card, index) => card.style.setProperty('--median-label', JSON.stringify(unit === 'gram' ? medianLabels[index] : medianLabelsOunce[index])));
+    renderPointSeries(unit);
   }
   unitButtons.forEach(button => button.addEventListener('click', () => setUnit(button.dataset.unit)));
   setUnit('gram');
