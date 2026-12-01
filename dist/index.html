@@ -79,7 +79,7 @@
   function setUnit(unit) {
     unitButtons.forEach(button => button.classList.toggle('active', button.dataset.unit === unit));
     unitNodes.forEach(node => node.textContent = node.dataset[unit]);
-    document.querySelectorAll('.long-card').forEach((card, index) => card.style.setProperty('--median-label', unit === 'gram' ? medianLabels[index] : medianLabelsOunce[index]));
+    document.querySelectorAll('.long-card').forEach((card, index) => card.style.setProperty('--median-label', JSON.stringify(unit === 'gram' ? medianLabels[index] : medianLabelsOunce[index])));
   }
   unitButtons.forEach(button => button.addEventListener('click', () => setUnit(button.dataset.unit)));
   setUnit('gram');
